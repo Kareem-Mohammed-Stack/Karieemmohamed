@@ -27,8 +27,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/karem-mohamed-00b921356",
-    display: "karem-mohamed",
+    href: "https://www.linkedin.com/in/kareem-mohamed-00b921356/",
+    display: "kareem-mohamed",
     icon: "linkedin",
   },
   {
