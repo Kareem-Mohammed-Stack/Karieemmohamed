@@ -25,6 +25,8 @@ export default function Contact() {
         <Reveal delay={0.15} className="mt-12">
           <a
             href={`mailto:${profile.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group skin-card skin-glass inline-flex max-w-full items-center gap-4 p-3 pr-6 md:gap-6"
           >
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-black transition-transform duration-500 md:size-16">

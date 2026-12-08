@@ -33,7 +33,8 @@ export default function SiteFooter() {
               <li key={s.label}>
                 <a
                   href={s.href}
-                  {...(s.icon !== "email" && { target: "_blank", rel: "noopener noreferrer" })}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-white transition-colors"
                 >
                   <SocialIcon icon={s.icon} size={16} />
