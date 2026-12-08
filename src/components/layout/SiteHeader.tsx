@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navItems, type NavItem } from "../../data/navigation";
 import { profile } from "../../data/profile";
@@ -16,6 +16,8 @@ export default function SiteHeader() {
   const { pathname, hash } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,12 +50,15 @@ export default function SiteHeader() {
     >
       <div className="container-x flex h-16 items-center justify-between gap-6">
         <Link to="/" className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-          <span aria-hidden className="inline-block size-2.5 rounded-full bg-accent" />
+          <span aria-hidden className="relative inline-flex size-2.5">
+            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+            <span className="relative size-full rounded-full bg-accent" />
+          </span>
           {profile.name}
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="isolate flex items-center gap-1">
             {navItems.map((item) => {
               const active = isActive(item, pathname, hash);
               return (
@@ -61,10 +66,17 @@ export default function SiteHeader() {
                   <Link
                     to={item.to}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-full px-3 py-2 text-[0.9375rem] font-medium transition-colors ${
-                      active ? "bg-paper text-accent-strong" : "text-slate hover:text-ink"
+                    className={`relative rounded-full px-3 py-2 text-[0.9375rem] font-medium transition-colors ${
+                      active ? "text-white" : "text-slate hover:text-ink"
                     }`}
                   >
+                    {active && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className="absolute inset-0 -z-10 rounded-full bg-ink"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
                     {item.label}
                   </Link>
                 </li>
@@ -94,6 +106,12 @@ export default function SiteHeader() {
         </button>
       </div>
 
+      <motion.span
+        aria-hidden
+        className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-accent"
+        style={{ scaleX: progress }}
+      />
+
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -109,7 +127,13 @@ export default function SiteHeader() {
               {navItems.map((item) => {
                 const active = isActive(item, pathname, hash);
                 return (
-                  <li key={item.to} className="border-b border-line">
+                  <motion.li
+                    key={item.to}
+                    className="border-b border-line"
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: 0.04 * navItems.indexOf(item), ease: [0.22, 1, 0.36, 1] }}
+                  >
                     <Link
                       to={item.to}
                       aria-current={active ? "page" : undefined}
@@ -119,7 +143,7 @@ export default function SiteHeader() {
                     >
                       {item.label}
                     </Link>
-                  </li>
+                  </motion.li>
                 );
               })}
             </ul>

@@ -19,6 +19,7 @@ export default function FrontendProjectsPage() {
 
   return (
     <ProjectListing
+      label="Front-end work"
       title="Front-end projects"
       intro={
         <p>

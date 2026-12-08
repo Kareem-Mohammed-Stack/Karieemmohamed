@@ -18,6 +18,7 @@ export default function ShopifyProjectsPage() {
 
   return (
     <ProjectListing
+      label="Shopify work"
       title="Shopify projects"
       intro={
         <p>

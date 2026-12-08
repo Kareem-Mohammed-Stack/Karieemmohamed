@@ -42,6 +42,7 @@ export const shopifyProjects: Project[] = [
     featured: true,
     developmentStatus: "in-development",
     requiresPassword: true,
+    displayPassword: "pegoth",
     baseTheme: BEAUTY,
     description:
       "Kids\u2019 toys and games store organised into toys & games, arts & crafts, learn & grow and sensory play, with 67 product-specific landing templates.",
