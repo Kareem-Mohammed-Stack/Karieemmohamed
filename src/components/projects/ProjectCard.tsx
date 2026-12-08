@@ -104,8 +104,6 @@ export default function ProjectCard({ project, index = 0, eager = false }: Props
             ))}
           </ul>
 
-          {project.baseTheme && <p className="skin-sub mt-3 text-sm">Base theme: {project.baseTheme}</p>}
-
           <div className="mt-auto flex flex-wrap gap-2 pt-5">
             {project.liveDemoUrl && (
               <a
