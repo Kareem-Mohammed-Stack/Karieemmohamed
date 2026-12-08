@@ -1,33 +1,33 @@
-import { useState, useEffect } from "react";
-import Navbar from "./components/Navbar";
-import MobileMenu from "./components/MobileMenu";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import { Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import SiteHeader from "./components/layout/SiteHeader";
+import SiteFooter from "./components/layout/SiteFooter";
+import ScrollManager from "./components/layout/ScrollManager";
+import HomePage from "./pages/HomePage";
+import ShopifyProjectsPage from "./pages/ShopifyProjectsPage";
+import FrontendProjectsPage from "./pages/FrontendProjectsPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <div className="bg-gray-950 text-gray-100 min-h-screen overflow-x-hidden">
-      <Navbar scrolled={scrolled} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      {menuOpen && <MobileMenu setMenuOpen={setMenuOpen} />}
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <ScrollManager />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-black"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/shopify-projects" element={<ShopifyProjectsPage />} />
+          <Route path="/frontend-projects" element={<FrontendProjectsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      <SiteFooter />
+    </MotionConfig>
   );
 }

@@ -1,36 +1,146 @@
 @import "tailwindcss";
 
-
 @theme {
---font-sans: 'Inter', sans-serif;
---color-bg: rgb(7 10 12);
---color-surface: rgb(13 18 23);
---color-muted: rgb(163 163 163);
---color-accent: rgb(96 165 250);
-}
+  /* Original portfolio type: the system sans stack, set heavy for headings. */
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+  /* White design. Neutrals and the green accent come from the original site's Tailwind gray + green. */
+  --color-canvas: #ffffff; /* page background */
+  --color-band: oklch(98.5% 0.002 247.839); /* gray-50: secondary sections */
+  --color-paper: oklch(96.7% 0.003 264.542); /* gray-100: chips, subtle fills */
+  --color-raised: oklch(92.8% 0.006 264.531); /* gray-200: borders */
+  --color-ink: oklch(21% 0.034 264.665); /* gray-900: text and the dark contact band */
+  --color-slate: oklch(44.6% 0.03 256.802); /* gray-600: secondary text */
+  --color-line: oklch(92.8% 0.006 264.531); /* gray-200: hairlines */
+  --color-accent: oklch(72.3% 0.219 149.579); /* green-500: buttons, highlights */
+  --color-accent-strong: oklch(52.7% 0.154 150.069); /* green-700: accent text on white */
+  --color-accent-soft: oklch(72.3% 0.219 149.579 / 0.12);
+
+  --radius-frame: 16px;
+}
 
 :root {
-color-scheme: dark;
+  color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 body {
-font-family: var(--font-sans);
-background-color: var(--color-bg);
-color: #e6eef8;
--webkit-font-smoothing: antialiased;
--moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-
-/* small utilities to help visuals */
-.hero-gradient {
-background: linear-gradient(120deg, rgba(96,165,250,0.06), rgba(59,130,246,0.03));
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
+p {
+  text-wrap: pretty;
+}
 
-.card-surface {
-background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-border: 1px solid rgba(255,255,255,0.04);
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #000;
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+  /* Green pill with black text, as on the original site. */
+  .btn-primary {
+    background: var(--color-accent);
+    color: #000;
+  }
+  .btn-primary:hover {
+    background: oklch(79.2% 0.209 151.711); /* green-400 */
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-raised);
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: oklch(37.3% 0.034 259.733); /* gray-700 */
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-raised);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
 }
