@@ -15,10 +15,11 @@ const marks = [
 ];
 
 export default function Hero() {
-  // Live stores with screenshots first, then the rest with screenshots, then front-end work.
-  const withImg = shopifyProjects.filter((p) => p.image);
-  const shopify = [...withImg.filter(isPublicLive), ...withImg.filter((p) => !isPublicLive(p))].slice(0, 8);
-  const frontend = frontendProjects.filter((p) => p.image).slice(0, 4);
+  // Every project with a live site: public Shopify stores first, then password-protected
+  // stores, then front-end apps. Each card links to its site.
+  const withSite = shopifyProjects.filter((p) => p.liveDemoUrl);
+  const shopify = [...withSite.filter(isPublicLive), ...withSite.filter((p) => !isPublicLive(p))];
+  const frontend = frontendProjects.filter((p) => p.liveDemoUrl);
   const items: FanItem[] = [
     { kind: "me" },
     ...[...shopify, ...frontend].map((project) => ({ kind: "project" as const, project })),

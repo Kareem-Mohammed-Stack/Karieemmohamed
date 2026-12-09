@@ -63,6 +63,8 @@ export default function ProjectFan({ items }: { items: FanItem[] }) {
   const [active, setActive] = useState(0);
   const [intro, setIntro] = useState(true);
   const [paused, setPaused] = useState(false);
+  // Set while the pointer is swiping, so the swipe doesn't also open a card's link.
+  const dragged = useRef(false);
   const reduce = useReducedMotion();
   const [wrapRef, width] = useElementWidth<HTMLDivElement>();
   const inView = useInView(wrapRef, { amount: 0.3 });
@@ -131,6 +133,12 @@ export default function ProjectFan({ items }: { items: FanItem[] }) {
           const r = e.currentTarget.getBoundingClientRect();
           px.set((e.clientX - r.left) / r.width - 0.5);
           py.set((e.clientY - r.top) / r.height - 0.5);
+        }}
+        onPointerDownCapture={() => {
+          dragged.current = false;
+        }}
+        onPanStart={() => {
+          dragged.current = true;
         }}
         onPanEnd={(_, info) => {
           if (info.offset.x < -40) go(1);
@@ -221,15 +229,35 @@ export default function ProjectFan({ items }: { items: FanItem[] }) {
             const x = R * Math.sin(rad);
             const y = R * (1 - Math.cos(rad)) + (isActive ? -22 * s : 0);
             const name = item.kind === "me" ? profile.name : item.project.name;
+            const href = item.kind === "project" ? item.project.liveDemoUrl : undefined;
+
+            const face = (
+              /* Idle float, each card on its own phase */
+              <motion.div
+                className="size-full"
+                animate={reduce ? undefined : { y: [0, -7 * s, 0] }}
+                transition={{ duration: 3 + (i % 3) * 0.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.27 }}
+              >
+                <TiltCard>
+                  {item.kind === "me" ? (
+                    <MeCard fontSize={cardW / 13} active={isActive} />
+                  ) : (
+                    <ProjectCardFace
+                      project={item.project}
+                      index={i}
+                      total={n - 1}
+                      fontSize={cardW / 13}
+                      active={isActive}
+                    />
+                  )}
+                </TiltCard>
+              </motion.div>
+            );
 
             return (
-              <motion.button
+              <motion.div
                 key={item.kind === "me" ? "me" : item.project.id}
-                type="button"
-                tabIndex={-1}
-                aria-label={isActive ? `${name} (current)` : `Show ${name}`}
-                onClick={() => !isActive && setActive(i)}
-                className="absolute left-1/2 cursor-pointer"
+                className="absolute left-1/2"
                 style={{
                   top,
                   width: cardW,
@@ -255,26 +283,37 @@ export default function ProjectFan({ items }: { items: FanItem[] }) {
                   delay: intro ? 0.45 + Math.abs(d) * 0.09 : 0,
                 }}
               >
-                {/* Idle float, each card on its own phase */}
-                <motion.div
-                  className="size-full"
-                  animate={reduce ? undefined : { y: [0, -7 * s, 0] }}
-                  transition={{ duration: 3 + (i % 3) * 0.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.27 }}
-                >
-                  <TiltCard>
-                    {item.kind === "me" ? (
-                      <MeCard fontSize={cardW / 13} active={isActive} />
-                    ) : (
-                      <ProjectCardFace
-                        project={item.project}
-                        index={i}
-                        total={n - 1}
-                        fontSize={cardW / 13}
-                        active={isActive}
-                      />
-                    )}
-                  </TiltCard>
-                </motion.div>
+                {href ? (
+                  // Project cards open their site in a new tab and also come to the front.
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={-1}
+                    draggable={false}
+                    aria-label={`Visit ${name} (opens in a new tab)`}
+                    className="block size-full cursor-pointer"
+                    onClick={(e) => {
+                      if (dragged.current) {
+                        e.preventDefault();
+                        return;
+                      }
+                      setActive(i);
+                    }}
+                  >
+                    {face}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label={isActive ? `${name} (current)` : `Show ${name}`}
+                    className="block size-full cursor-pointer"
+                    onClick={() => !isActive && setActive(i)}
+                  >
+                    {face}
+                  </button>
+                )}
 
                 {/* Autoplay progress on the active card */}
                 {isActive && playing && (
@@ -287,7 +326,7 @@ export default function ProjectFan({ items }: { items: FanItem[] }) {
                     transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
                   />
                 )}
-              </motion.button>
+              </motion.div>
             );
           })}
         </motion.div>
@@ -483,6 +522,11 @@ function ProjectCardFace({
                   : { duration: 0.6 }
               }
             />
+          )}
+          {!src && (
+            <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(160deg,#262626_0%,#050505_100%)] p-[0.6em] text-center text-white">
+              <span className="text-[1.3em] leading-tight font-black tracking-tight">{project.name}</span>
+            </div>
           )}
           {active && <Shine />}
         </div>
