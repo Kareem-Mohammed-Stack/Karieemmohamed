@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
+import diplomaThumb from "../../assets/diploma.jpg";
 import { profile } from "../../data/profile";
 import { shopifyProjects } from "../../data/shopifyProjects";
 import { frontendProjects } from "../../data/frontendProjects";
@@ -80,16 +81,33 @@ export default function About() {
               href={profile.diplomaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group skin-card skin-light flex items-center gap-4 p-5"
+              aria-label="Front-end development diploma, PDF (opens in a new tab)"
+              className="group skin-card skin-light flex items-center gap-4 p-3 pr-5"
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-white transition-transform duration-500 group-hover:-rotate-6">
-                <GraduationCap size={22} aria-hidden />
+              {/* Small preview of the certificate PDF */}
+              <span className="relative w-28 shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_10px_24px_-14px_rgb(0_0_0/0.45)] transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:-rotate-2 sm:w-36">
+                <img
+                  src={diplomaThumb}
+                  alt=""
+                  width={640}
+                  height={454}
+                  loading="lazy"
+                  decoding="async"
+                  className="block aspect-[640/454] w-full object-cover"
+                />
+                <span className="absolute right-1 bottom-1 rounded bg-ink px-1 py-px text-[0.6rem] font-bold tracking-wide text-white">
+                  PDF
+                </span>
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm text-slate">Credentials</span>
-                <span className="font-semibold">Front-end development diploma</span>
+                <span className="block font-semibold leading-snug">Front-end development diploma</span>
+                <span className="mt-1 flex items-center gap-1.5 text-sm text-slate">
+                  <FileText size={14} aria-hidden />
+                  Route IT Training Center · July 2025
+                </span>
               </span>
-              <span className="grid size-9 place-items-center rounded-full bg-ink/5 transition-transform duration-300 group-hover:rotate-45">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink/5 transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight size={16} aria-hidden />
               </span>
             </a>
