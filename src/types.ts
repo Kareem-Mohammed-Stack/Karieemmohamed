@@ -32,8 +32,6 @@ export interface Project {
   developmentStatus: DevelopmentStatus;
   /** True when the site shows a password page before the store. */
   requiresPassword?: boolean;
-  /** Shown on the card only when set. Add it only for passwords you want public. */
-  displayPassword?: string;
   /** Shopify only: the theme this store was built on, e.g. "Beauty by LuminTheme". */
   baseTheme?: string;
   /** Shopify only: theme file counts, shown when there is no screenshot. */

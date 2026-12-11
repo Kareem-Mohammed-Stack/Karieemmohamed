@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Lock } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "../../types";
 import { hostOf, projectImage } from "../../lib/projects";
@@ -17,7 +17,7 @@ interface Props {
 
 /**
  * Shared card for Shopify and front-end projects. Everything it shows
- * (status, password, links) comes from the project data.
+ * (status, links) comes from the project data.
  */
 export default function ProjectCard({ project, index = 0, eager = false }: Props) {
   const image = projectImage(project.image);
@@ -91,9 +91,6 @@ export default function ProjectCard({ project, index = 0, eager = false }: Props
               <ArrowUpRight className="size-[1.05rem]" />
             </motion.span>
           </div>
-          {project.requiresPassword && project.displayPassword && (
-            <PasswordBadge password={project.displayPassword} />
-          )}
           <p className="skin-sub mt-2 text-[0.975rem]">{project.description}</p>
 
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
@@ -136,19 +133,6 @@ export default function ProjectCard({ project, index = 0, eager = false }: Props
         </div>
       </article>
     </TiltCard>
-  );
-}
-
-/** Shown only for stores whose password is approved for public display. */
-function PasswordBadge({ password }: { password: string }) {
-  return (
-    <span className="skin-chip mt-2 inline-flex w-fit items-center gap-1.5 px-2.5 py-1 text-[0.6875rem] leading-none font-bold tracking-[0.06em] uppercase">
-      <Lock size={12} aria-hidden />
-      Password:
-      <code className="rounded bg-white/90 px-1.5 py-0.5 font-mono text-[0.8125rem] tracking-normal text-ink normal-case">
-        {password}
-      </code>
-    </span>
   );
 }
 

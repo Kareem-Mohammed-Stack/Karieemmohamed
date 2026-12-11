@@ -434,7 +434,12 @@ function Caption({ item }: { item: FanItem }) {
   const href = p.liveDemoUrl ?? p.githubUrl;
   return (
     <div className="text-sm md:text-base">
-      <p className="truncate text-slate">{p.technologies.slice(0, 3).join(" · ")}</p>
+      <p className="truncate text-slate">
+        {p.developmentStatus === "in-development" && (
+          <span className="mr-1.5 font-semibold text-ink">In development ·</span>
+        )}
+        {p.technologies.slice(0, 3).join(" · ")}
+      </p>
       {href && (
         <a
           href={href}
@@ -536,7 +541,9 @@ function ProjectCardFace({
         <div className="min-w-0">
           <p className="truncate text-[1.05em] leading-tight font-extrabold">{project.name}</p>
           <p className={`truncate text-[0.58em] ${skin.sub}`}>
-            {project.technologies.slice(0, 2).join(" · ")}
+            {project.developmentStatus === "in-development"
+              ? "In development"
+              : project.technologies.slice(0, 2).join(" · ")}
           </p>
         </div>
         <motion.span

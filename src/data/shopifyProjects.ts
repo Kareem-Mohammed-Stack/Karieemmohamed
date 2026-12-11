@@ -8,8 +8,8 @@ import type { Project } from "../types";
  * - Links: `githubUrl` for the repository, `liveDemoUrl` for the storefront. Leave either out if
  *   it doesn't exist; the card hides that button.
  * - Status: `developmentStatus` is "live", "in-development" or "source-only".
- * - Password pages: set `requiresPassword: true`. The card shows a password badge only when
- *   `displayPassword` is also set, so add it only for a password approved for public display.
+ * - Password pages: set `requiresPassword: true`. Passwords are never shown; the site is
+ *   labelled "In development".
  * - `developmentStatus` is used internally (e.g. which stores count as live); it is never shown.
  * - `featured: true` puts it on the homepage. The first 3 featured, in array order, are shown.
  */
@@ -25,7 +25,6 @@ export const shopifyProjects: Project[] = [
     featured: true,
     developmentStatus: "in-development",
     requiresPassword: true,
-    displayPassword: "r",
     baseTheme: BEAUTY,
     description:
       "Pet supplies store for toys, grooming, feeding and comfort products. Includes a 3D \u201cvirtual pet studio\u201d section built with Three.js and 63 product-specific landing templates.",
@@ -42,7 +41,6 @@ export const shopifyProjects: Project[] = [
     featured: true,
     developmentStatus: "in-development",
     requiresPassword: true,
-    displayPassword: "pegoth",
     baseTheme: BEAUTY,
     description:
       "Kids\u2019 toys and games store organised into toys & games, arts & crafts, learn & grow and sensory play, with 67 product-specific landing templates.",
