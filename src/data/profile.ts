@@ -5,7 +5,7 @@ export const profile = {
   shortName: "Kareem M.",
   role: "Shopify & Front-end Developer",
   // Served from public/, so it follows the site's base path.
-  cvUrl: `${import.meta.env.BASE_URL}Kareem_Mohamed_CV.pdf`,
+  cvUrl: `${import.meta.env.BASE_URL}cv/Kareem_Mohamed_CV_Shopify.pdf`,
   githubProfile: "https://github.com/Kareem-Mohammed-Stack",
   diplomaUrl:
     "https://github.com/Kareem-Mohammed-Stack/certificates/blob/main/Frontend_Development_Diploma_Kareem.pdf",
